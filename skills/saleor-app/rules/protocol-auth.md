@@ -65,14 +65,14 @@ interface APL {
 | `UpstashAPL` | Serverless production | Upstash Redis |
 | `RedisAPL` | Self-hosted production | Redis |
 | `VercelKvApl` | Vercel deployments | Vercel KV |
-| `SaleorCloudAPL` | Saleor Cloud apps | Saleor Cloud API |
 
 See `references/apl-implementations.md` for setup details.
 
 ### Selection Pattern
 
 ```typescript
-import { FileAPL, UpstashAPL } from "@saleor/app-sdk/APL";
+import { FileAPL } from "@saleor/app-sdk/APL/file";
+import { UpstashAPL } from "@saleor/app-sdk/APL/upstash";
 
 const apl = process.env.NODE_ENV === "production"
   ? new UpstashAPL()   // reads UPSTASH_URL, UPSTASH_TOKEN from env
